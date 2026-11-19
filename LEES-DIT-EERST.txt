@@ -1,92 +1,40 @@
-TEASERVIDEO EN NIEUWE CHECK-UP
-14 november 2026
+LEVERTIJD DIGITALE TOOL IN HET AKKOORDVINKJE
+19 november 2026
 
-Wat er in deze map zit en waar het heen moet in de repository
-backpack-website. De mappenstructuur hieronder is gelijk aan die
-van de repository, dus je kunt de mappen rechtstreeks slepen.
-
-  build.py                         overschrijven
-  assets/style.css                 overschrijven
-  bron/backpack-checkup.html       overschrijven (nieuwe versie van Clementine)
-  bron/backpack-checkup-origineel-aug2026.html.bak   nieuw, alleen ter referentie
-  images/teaser-poster.jpg         nieuw
-  images/teaser-poster.webp        nieuw
-  images/tool-genogram.jpg         nieuw
-  images/tool-genogram.webp        nieuw
-  video/my-backpack-teaser.mp4     nieuw, nieuwe map "video"
-
-Je hoeft check-up.html NIET te uploaden. Die wordt door build.py
-gemaakt uit bron/backpack-checkup.html, zoals altijd.
+Eén bestand: build.py (overschrijven in de repository backpack-website).
 
 WAT ER VERANDERT
 
-1. De teaser staat op de werkboekpagina, onder "zo werkt de
-   digitale tool". Met posterbeeld en afspeelknop. Er wordt niets
-   gedownload tot iemand op afspelen drukt, dus bezoekers op hun
-   telefoon betalen niet ongevraagd 5 MB aan data.
+Het verplichte vinkje onder het bestelformulier zei:
 
-2. Op "zelf aan de slag" staat in de kaart Digitaal nu een beeld
-   uit de teaser: een volledig genogram.
+  "Ik ga ermee akkoord dat ik de digitale tool direct na mijn
+   betaling ontvang."
 
-3. De check-up is vervangen door de nieuwe versie van Clementine.
-   Die kwam al in huisstijl binnen, met ingebakken lettertype, een
-   knop om de reflectie als PDF te bewaren en een verwijzing naar
-   het werkboek. Het bouwscript bewerkt hem daarom bijna niet meer.
-   Twee dingen doet het nog wel: de kennismakingsknop volgt de
-   instelling bovenin build.py, en de link naar het werkboek is
-   relatief gemaakt zodat hij in hetzelfde tabblad blijft.
+Dat is nu:
 
-4. Op de kennismakingspagina komt geen filmpje; daar blijft de foto
-   van Clementine en Maaike staan. In de code stond nog een notitie
-   dat er ooit een video zou komen, en die notitie werd meegestuurd
-   naar de browser. Hij is weg, net als de bijbehorende opmaak in
-   assets/style.css die nergens meer gebruikt werd.
+  "Ik ga ermee akkoord dat ik de digitale tool binnen 1 werkdag na
+   mijn betaling ontvang."
 
-   De twee bestanden heten nog images/video-still.jpg en .webp. Dat
-   is nu een misleidende naam voor een gewone foto, maar hernoemen
-   levert meer gedoe op dan het waard is. Laat staan.
+De tweede zin van het vinkje blijft ongewijzigd: de bedenktijd
+vervalt zodra de toegangscode is gebruikt. Dat is het deel dat
+juridisch telt, en daar is niets aan veranderd.
 
-----------------------------------------------------------
-TOEGEVOEGD: OPMAAKFOUTEN OP TELEFOON EN LAPTOP
+GECONTROLEERD
 
-Alle 20 pagina's zijn in een echte browser nagemeten op zeven
-schermbreedtes (320, 360, 375, 414, 768, 1024 en 1440 pixels).
-Er is gezocht naar tekst en kaders die buiten hun vak vallen.
+De hele site is nagelopen op uitspraken over de levertijd van de
+digitale tool. Het vinkje was de enige plek die "direct" zei. Alle
+andere plekken stonden al op binnen één werkdag:
 
-Gevonden en opgelost, allemaal in assets/style.css:
+  - homepage, blok werkboek
+  - werkboekpagina, blok over de twee opties
+  - werkboekpagina, veelgestelde vragen
+  - bestelling ontvangen
 
-a. De homepage kon je op een telefoon zijwaarts slepen. Het
-   cremekleurige werkboekblok en de knop "Bekijk het werkboek en
-   de digitale tool" staken rechts buiten beeld. Oorzaak: knoppen
-   stonden op white-space:nowrap, dus de tekst kon niet afbreken
-   en de knop niet krimpen. Knoppen mogen nu afbreken op schermen
-   tot 760 pixels.
+Na deze wijziging zegt de site overal hetzelfde.
 
-b. In het groene kader onderaan werd de zin "Boek direct een
-   sessie bij Clementine of Maaike." op een laptop afgeknipt. Daar
-   stond ook een nowrap-regel, terwijl het tekstblok maar 52
-   tekens breed is. Die regel is weg.
+WAT BEWUST BLIJFT STAAN
 
-c. Op de werkboekpagina viel de prijstabel buiten het witte vlak
-   op smalle telefoons. De toelichtingsregel over de
-   introductieprijs loopt over twee kolommen en werd door een
-   regel voor bedragen meegepakt, inclusief nowrap. Zulke cellen
-   mogen nu afbreken, en zien er weer uit als een toelichting in
-   plaats van een bedrag.
-
-d. "Regressietherapie" paste op 320 pixels niet op een regel.
-   Koppen breken daar nu met een afbreekstreepje.
-
-e. Het pijltje achter een knoptekst belandde soms alleen op een
-   tweede regel. Het staat nu achter het laatste woord, en op
-   schermen onder 420 pixels laten we het bij knoppenrijen weg.
-
-Na afloop opnieuw gemeten: geen enkele pagina scrolt nog
-zijwaarts en geen element valt nog buiten zijn kader. Op een
-laptop is er niets veranderd.
-
-Drie dingen die als melding terugkwamen maar geen fout zijn, voor
-het geval je ze zelf ooit meet: de decoratieve cirkels achter de
-koppen en in het groene blok steken bewust buiten hun vak en
-worden afgeknipt, het uitklapmenu is verborgen maar heeft wel
-breedte, en de recensiecarrousel hoort zijwaarts te scrollen.
+In build.py staat op twee plekken nog "direct na je betaling". Dat
+gaat over het GEDRUKTE werkboek en niet over de tool, en die zinnen
+verschijnen pas na 10 december, als INTRO op False gaat en er
+voorraad is. Die horen zo.

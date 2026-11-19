@@ -2436,9 +2436,9 @@ WERKBOEK = f"""<main>
         <label style="font-weight:300;display:flex;gap:.7em;align-items:flex-start;font-size:.93rem">
           <input type="checkbox" name="akkoord_digitaal" value="Ja, akkoord" required
                  style="width:auto;margin-top:4px;flex:0 0 auto">
-          <span>Ik ga ermee akkoord dat ik de digitale tool direct na mijn betaling ontvang. Ik weet
-            dat ik mijn bedenktijd voor de digitale tool verlies zodra ik de toegangscode heb
-            gebruikt. *</span></label>
+          <span>Ik ga ermee akkoord dat ik de digitale tool binnen 1 werkdag na mijn betaling
+            ontvang. Ik weet dat ik mijn bedenktijd voor de digitale tool verlies zodra ik de
+            toegangscode heb gebruikt. *</span></label>
       </div>
 
       <p class="muted" style="font-size:.88rem">We gebruiken je gegevens alleen om je bestelling te
