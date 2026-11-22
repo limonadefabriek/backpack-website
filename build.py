@@ -1987,7 +1987,8 @@ CONTACT = f"""<main>
       <form class="form" id="contactformulier" name="contact" method="POST" action="/bedankt.html"
             data-netlify="true" data-netlify-honeypot="bot-field" style="margin-top:1.6rem">
         <input type="hidden" name="form-name" value="contact">
-        <p hidden><label>Niet invullen: <input name="bot-field"></label></p>
+        <p hidden><label>Niet invullen: <input name="bot-field" type="text"
+          tabindex="-1" autocomplete="off"></label></p>
         <div class="field">
           <label for="naam">Naam</label>
           <input id="naam" name="naam" type="text" autocomplete="name" required>
@@ -2341,7 +2342,8 @@ WERKBOEK = f"""<main>
           action="/bestelling-ontvangen.html" data-netlify="true"
           data-netlify-honeypot="bot-field" style="margin-top:.6rem">
       <input type="hidden" name="form-name" value="werkboek">
-      <p hidden><label>Niet invullen: <input name="bot-field"></label></p>
+      <p hidden><label>Niet invullen: <input name="bot-field" type="text"
+          tabindex="-1" autocomplete="off"></label></p>
 
       <div class="field">
         <label for="wb-keuze">Wat wil je bestellen? *</label>
@@ -2626,7 +2628,8 @@ HERROEPEN = f"""<main>
     <form class="form" name="herroepen" method="POST" action="/herroepen-ontvangen.html"
           data-netlify="true" data-netlify-honeypot="bot-field" style="margin-top:2rem">
       <input type="hidden" name="form-name" value="herroepen">
-      <p hidden><label>Niet invullen: <input name="bot-field"></label></p>
+      <p hidden><label>Niet invullen: <input name="bot-field" type="text"
+          tabindex="-1" autocomplete="off"></label></p>
       <div class="field">
         <label for="hr-naam">Naam *</label>
         <input id="hr-naam" name="naam" type="text" autocomplete="name" required>

@@ -1,40 +1,42 @@
-LEVERTIJD DIGITALE TOOL IN HET AKKOORDVINKJE
-19 november 2026
+SPAMVAL DICHTTIMMEREN
+22 november 2026
 
-Eén bestand: build.py (overschrijven in de repository backpack-website).
+Eén bestand: build.py (overschrijven in backpack-website).
 
 WAT ER VERANDERT
 
-Het verplichte vinkje onder het bestelformulier zei:
+Het verborgen veld bot-field in de drie formulieren (contact,
+werkboek, herroepen) was:
 
-  "Ik ga ermee akkoord dat ik de digitale tool direct na mijn
-   betaling ontvang."
+  <input name="bot-field">
 
-Dat is nu:
+en is nu:
 
-  "Ik ga ermee akkoord dat ik de digitale tool binnen 1 werkdag na
-   mijn betaling ontvang."
+  <input name="bot-field" type="text" tabindex="-1" autocomplete="off">
 
-De tweede zin van het vinkje blijft ongewijzigd: de bedenktijd
-vervalt zodra de toegangscode is gebruikt. Dat is het deel dat
-juridisch telt, en daar is niets aan veranderd.
+autocomplete="off" vraagt de browser en de wachtwoordmanager dit
+veld met rust te laten. tabindex="-1" houdt het buiten de
+tabvolgorde, zodat niemand er per ongeluk in terechtkomt.
 
-GECONTROLEERD
+LET OP: DIT LOST DE GEMISTE BESTELLING NIET OP
 
-De hele site is nagelopen op uitspraken over de levertijd van de
-digitale tool. Het vinkje was de enige plek die "direct" zei. Alle
-andere plekken stonden al op binnen één werkdag:
+De bestelling van deze week stond in de spamlijst van Netlify. Dat
+betekent dat Akismet hem heeft tegengehouden, niet de spamval.
+Netlify is daar duidelijk over: wat de spamval pakt, komt niet eens
+in de spamlijst, dat wordt stil weggegooid.
 
-  - homepage, blok werkboek
-  - werkboekpagina, blok over de twee opties
-  - werkboekpagina, veelgestelde vragen
-  - bestelling ontvangen
+Deze wijziging voorkomt dus een ANDER probleem dat zich nog niet
+heeft voorgedaan: dat een wachtwoordmanager het verborgen veld
+invult en een echte bestelling spoorloos verdwijnt. Goed om te
+doen, maar het is niet de oorzaak van deze.
 
-Na deze wijziging zegt de site overal hetzelfde.
+WAT WEL NODIG IS
 
-WAT BEWUST BLIJFT STAAN
+Netlify stuurt geen meldingsmail bij een inzending die als spam is
+aangemerkt. Zolang Akismet af en toe een echte bestelling verkeerd
+beoordeelt, is er geen techniek die dat voor je opvangt. De enige
+betrouwbare controle is de spamlijst zelf bekijken.
 
-In build.py staat op twee plekken nog "direct na je betaling". Dat
-gaat over het GEDRUKTE werkboek en niet over de tool, en die zinnen
-verschijnen pas na 10 december, als INTRO op False gaat en er
-voorraad is. Die horen zo.
+Praktisch: komt er een betaling binnen zonder bijbehorende
+inzending, kijk dan eerst in Spam submissions. En loop die lijst
+sowieso een keer per week langs zolang de pre-order loopt.
