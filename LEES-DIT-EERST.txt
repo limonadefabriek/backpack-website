@@ -1,42 +1,64 @@
-SPAMVAL DICHTTIMMEREN
-22 november 2026
+STRAAT EN HUISNUMMER APART
+23 november 2026
 
 Eén bestand: build.py (overschrijven in backpack-website).
 
 WAT ER VERANDERT
 
-Het verborgen veld bot-field in de drie formulieren (contact,
-werkboek, herroepen) was:
+Het bestelformulier had één veld "Straat en huisnummer". Dat zijn nu
+twee velden naast elkaar, allebei verplicht:
 
-  <input name="bot-field">
+  Straat *            (breed)
+  Huisnummer *        (smal)
 
-en is nu:
+De browser vult ze nog steeds vanzelf in, want elk veld heeft zijn
+eigen autocomplete-waarde (address-line1 en address-line2).
 
-  <input name="bot-field" type="text" tabindex="-1" autocomplete="off">
+WAAROM DIT HELPT
 
-autocomplete="off" vraagt de browser en de wachtwoordmanager dit
-veld met rust te laten. tabindex="-1" houdt het buiten de
-tabvolgorde, zodat niemand er per ongeluk in terechtkomt.
+Clementine voert in haar bestelsysteem straat en huisnummer ook al
+als twee aparte velden in. Ze moest de regel dus elke keer zelf uit
+elkaar halen, en bij een adres als "Lindenlaan 12 bis" is dat
+gokwerk. Nu komen de twee systemen overeen.
 
-LET OP: DIT LOST DE GEMISTE BESTELLING NIET OP
+TWEE DINGEN DIE IK ONDERWEG TEGENKWAM EN HEB MEEGENOMEN
 
-De bestelling van deze week stond in de spamlijst van Netlify. Dat
-betekent dat Akismet hem heeft tegengehouden, niet de spamval.
-Netlify is daar duidelijk over: wat de spamval pakt, komt niet eens
-in de spamlijst, dat wordt stil weggegooid.
+1. De vraag "Heb je het op een bepaald moment nodig?" was verplicht,
+   ook als je alleen de digitale tool bestelde. Die vraag gaat over
+   bezorgen, en aan een digitaal product valt niets te bezorgen. Je
+   moest dus "Graag voor de Kerst" of "Geen haast" invullen voor iets
+   dat binnen een werkdag per mail komt, en dat antwoord belandde
+   daarna in de bestelgegevens. De vraag verdwijnt nu samen met het
+   adresblok zodra je voor alleen de tool kiest.
 
-Deze wijziging voorkomt dus een ANDER probleem dat zich nog niet
-heeft voorgedaan: dat een wachtwoordmanager het verborgen veld
-invult en een echte bestelling spoorloos verdwijnt. Goed om te
-doen, maar het is niet de oorzaak van deze.
+   Dit kwam aan het licht doordat het script dat de adresvelden
+   aan- en uitzet alleen naar invoervelden keek en niet naar
+   keuzelijsten. Staat nu in een opmerking in de code.
 
-WAT WEL NODIG IS
+2. Verborgen velden worden door de browser gewoon meegestuurd. Wie
+   eerst een adres typte en daarna naar alleen de tool wisselde,
+   stuurde dat adres alsnog mee. Clementine kreeg dan een digitale
+   bestelling met een bezorgadres erbij. De velden worden nu
+   uitgeschakeld in plaats van alleen verborgen: ze gaan niet mee,
+   maar houden wel vast wat erin staat. Wisselt iemand terug naar
+   het werkboek, dan staat het er nog.
 
-Netlify stuurt geen meldingsmail bij een inzending die als spam is
-aangemerkt. Zolang Akismet af en toe een echte bestelling verkeerd
-beoordeelt, is er geen techniek die dat voor je opvangt. De enige
-betrouwbare controle is de spamlijst zelf bekijken.
+GECONTROLEERD
 
-Praktisch: komt er een betaling binnen zonder bijbehorende
-inzending, kijk dan eerst in Spam submissions. En loop die lijst
-sowieso een keer per week langs zolang de pre-order loopt.
+In een echte browser, alle drie de situaties:
+
+  - werkboek: adres en de vraag zichtbaar, allebei verplicht, het
+    formulier blokkeert tot straat, huisnummer, postcode, plaats en
+    de vraag zijn ingevuld
+  - alleen de tool: adres en de vraag verborgen, niet verplicht,
+    formulier te versturen, en er gaat geen adres mee
+  - heen en weer wisselen: wat je had ingetypt blijft staan
+
+Ook nagemeten op zeven schermbreedtes van 320 tot 1440 pixels: niets
+valt buiten zijn kader en de pagina scrolt nergens zijwaarts.
+
+LET OP BIJ DE BESTAANDE GEGEVENS
+
+Inzendingen van vóór deze wijziging hebben geen veld "huisnummer".
+Download je de CSV uit Netlify, dan is die kolom bij oude
+bestellingen leeg en staat het huisnummer daar nog in "straat".

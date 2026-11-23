@@ -2400,9 +2400,20 @@ WERKBOEK = f"""<main>
 
       <div id="wb-adresblok">
         <p class="eyebrow" style="margin:1.8rem 0 .9rem">Bezorgadres</p>
-        <div class="field">
-          <label for="wb-straat">Straat en huisnummer *</label>
-          <input id="wb-straat" name="straat" type="text" autocomplete="street-address" required>
+        <!-- Straat en huisnummer apart, want Clementine voert ze in haar
+             bestelsysteem ook als twee velden in. Scheelt haar het uit elkaar
+             halen van een regel als "Lindenlaan 12 bis". autocomplete blijft
+             per veld kloppen, dus de browser vult ze nog steeds vanzelf. -->
+        <div style="display:grid;grid-template-columns:1fr .5fr;gap:1rem">
+          <div class="field">
+            <label for="wb-straat">Straat *</label>
+            <input id="wb-straat" name="straat" type="text" autocomplete="address-line1" required>
+          </div>
+          <div class="field">
+            <label for="wb-huisnummer">Huisnummer *</label>
+            <input id="wb-huisnummer" name="huisnummer" type="text"
+                   autocomplete="address-line2" required>
+          </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1.6fr;gap:1rem">
           <div class="field">
@@ -2417,7 +2428,10 @@ WERKBOEK = f"""<main>
         </div>
       </div>
 
-      <div class="field">
+      <!-- Deze vraag gaat over bezorgen, dus hij hoort bij het werkboek en niet
+           bij de digitale tool. Hij staat buiten het adresblok omdat hij een
+           eigen kopje heeft, en wordt daarom apart verborgen. -->
+      <div class="field" id="wb-wanneerveld">
         <label for="wb-wanneer">Heb je het op een bepaald moment nodig? *</label>
         <select id="wb-wanneer" name="wanneer" required>
           <option value="">Maak een keuze</option>
@@ -2460,13 +2474,30 @@ WERKBOEK = f"""<main>
       var zakelijk = document.getElementById('wb-zakelijk');
       var bedrijf = document.getElementById('wb-bedrijf');
       var radios = document.querySelectorAll('input[name="besteltype"]');
+      var wanneerveld = document.getElementById('wb-wanneerveld');
+      var wanneer = document.getElementById('wb-wanneer');
       if (!keuze || !adres || !zakelijk) return;
+      // querySelectorAll('input') pakt alleen invoervelden, geen keuzelijsten.
+      // Daarom staat 'wanneer' hieronder apart.
       var adresvelden = adres.querySelectorAll('input');
 
       function bijAdres() {{
         var fysiek = keuze.value.indexOf('Werkboek') === 0;
         adres.hidden = !fysiek;
-        adresvelden.forEach(function (v) {{ v.required = fysiek; }});
+        // Verborgen velden worden gewoon meegestuurd. Wie eerst een adres
+        // typte en daarna naar alleen de tool wisselde, stuurde dat adres dus
+        // alsnog mee, en dan staat er een bezorgadres bij een bestelling die
+        // nergens heen gaat. Uitgeschakelde velden gaan niet mee, maar houden
+        // wel wat erin staat. Wisselt iemand terug, dan is het er nog.
+        adresvelden.forEach(function (v) {{
+          v.required = fysiek;
+          v.disabled = !fysiek;
+        }});
+        if (wanneerveld && wanneer) {{
+          wanneerveld.hidden = !fysiek;
+          wanneer.required = fysiek;
+          wanneer.disabled = !fysiek;
+        }}
       }}
       function bijZakelijk() {{
         var aan = document.querySelector('input[name="besteltype"]:checked').value === 'Zakelijk';
