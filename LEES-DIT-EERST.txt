@@ -1,64 +1,43 @@
-STRAAT EN HUISNUMMER APART
-23 november 2026
+NIEUWE FOTO VAN HET WERKBOEK (GROENE KAFT)
+27 november 2026
 
-Eén bestand: build.py (overschrijven in backpack-website).
+Drie bestanden, allemaal overschrijven in backpack-website:
 
-WAT ER VERANDERT
+  images/werkboek-sfeer.jpg     (de nieuwe foto, 1600x900)
+  images/werkboek-sfeer.webp    (dezelfde foto, kleiner bestand)
+  build.py
 
-Het bestelformulier had één veld "Straat en huisnummer". Dat zijn nu
-twee velden naast elkaar, allebei verplicht:
+De bestandsnamen blijven precies gelijk aan de oude. Daardoor hoeft
+er verder nergens iets aangepast te worden.
 
-  Straat *            (breed)
-  Huisnummer *        (smal)
+WAAROM build.py OOK MEE MOET
 
-De browser vult ze nog steeds vanzelf in, want elk veld heeft zijn
-eigen autocomplete-waarde (address-line1 en address-line2).
+De oude foto was 3:2 (1400 bij 933), de nieuwe is 16:9 (1920 bij
+1080). Zou je alleen de afbeeldingen vervangen, dan zou de grote
+foto bovenaan de werkboekpagina links en rechts worden afgesneden,
+omdat het kader nog op 3:2 staat. In build.py staat dat kader nu op
+16:9 en zijn de afmetingen bijgewerkt. Zo zie je de hele foto.
 
-WAAROM DIT HELPT
+WAAR DE FOTO STAAT
 
-Clementine voert in haar bestelsysteem straat en huisnummer ook al
-als twee aparte velden in. Ze moest de regel dus elke keer zelf uit
-elkaar halen, en bij een adres als "Lindenlaan 12 bis" is dat
-gokwerk. Nu komen de twee systemen overeen.
+  1. /werkboek, de grote foto onder de bestelknoppen
+  2. /zelf-aan-de-slag, in de kaart "Compleet"
 
-TWEE DINGEN DIE IK ONDERWEG TEGENKWAM EN HEB MEEGENOMEN
+Op plek 2 is het kader 16:11, iets vierkanter dan de foto. Daar valt
+links en rechts een randje weg. Het boek blijft volledig in beeld en
+goed geplaatst; dat heb ik nagekeken.
 
-1. De vraag "Heb je het op een bepaald moment nodig?" was verplicht,
-   ook als je alleen de digitale tool bestelde. Die vraag gaat over
-   bezorgen, en aan een digitaal product valt niets te bezorgen. Je
-   moest dus "Graag voor de Kerst" of "Geen haast" invullen voor iets
-   dat binnen een werkdag per mail komt, en dat antwoord belandde
-   daarna in de bestelgegevens. De vraag verdwijnt nu samen met het
-   adresblok zodra je voor alleen de tool kiest.
+NA HET PUBLICEREN
 
-   Dit kwam aan het licht doordat het script dat de adresvelden
-   aan- en uitzet alleen naar invoervelden keek en niet naar
-   keuzelijsten. Staat nu in een opmerking in de code.
+De bestandsnamen zijn niet veranderd, dus je browser kan de oude
+foto nog uit zijn geheugen tonen. Zie je nog de witte kaft, doe dan
+een harde verversing: Ctrl+Shift+R op Windows, Cmd+Shift+R op een
+Mac. Bezoekers die de pagina nooit eerder zagen, krijgen meteen de
+nieuwe.
 
-2. Verborgen velden worden door de browser gewoon meegestuurd. Wie
-   eerst een adres typte en daarna naar alleen de tool wisselde,
-   stuurde dat adres alsnog mee. Clementine kreeg dan een digitale
-   bestelling met een bezorgadres erbij. De velden worden nu
-   uitgeschakeld in plaats van alleen verborgen: ze gaan niet mee,
-   maar houden wel vast wat erin staat. Wisselt iemand terug naar
-   het werkboek, dan staat het er nog.
+LET OP
 
-GECONTROLEERD
-
-In een echte browser, alle drie de situaties:
-
-  - werkboek: adres en de vraag zichtbaar, allebei verplicht, het
-    formulier blokkeert tot straat, huisnummer, postcode, plaats en
-    de vraag zijn ingevuld
-  - alleen de tool: adres en de vraag verborgen, niet verplicht,
-    formulier te versturen, en er gaat geen adres mee
-  - heen en weer wisselen: wat je had ingetypt blijft staan
-
-Ook nagemeten op zeven schermbreedtes van 320 tot 1440 pixels: niets
-valt buiten zijn kader en de pagina scrolt nergens zijwaarts.
-
-LET OP BIJ DE BESTAANDE GEGEVENS
-
-Inzendingen van vóór deze wijziging hebben geen veld "huisnummer".
-Download je de CSV uit Netlify, dan is die kolom bij oude
-bestellingen leeg en staat het huisnummer daar nog in "straat".
+Deze build.py bevat ook de wijziging van 23 november (straat en
+huisnummer apart). Die staat inmiddels live, dus er gaat niets
+verloren, maar het is goed om te weten dat dit bestand beide
+wijzigingen bevat.

@@ -1599,7 +1599,7 @@ EXPLORE = f"""<main>
       <article class="card">
         <div class="split-img reveal" style="aspect-ratio:16/11;margin-bottom:1.4rem">
           <picture><source srcset="images/werkboek-sfeer.webp" type="image/webp"><img
-            src="images/werkboek-sfeer.jpg" width="1400" height="933"
+            src="images/werkboek-sfeer.jpg" width="1600" height="900"
             alt="Het werkboek Unpack your story" loading="lazy"></picture>
         </div>
         <div class="card-head" style="text-align:left">
@@ -2155,9 +2155,12 @@ WERKBOEK = f"""<main>
 
 <section class="section" style="padding-top:clamp(18px,2.4vw,30px)">
   <div class="wrap">
-    <div class="split-img wide reveal" style="aspect-ratio:3/2">
+    <!-- 16/9: dat is de verhouding van de foto zelf, dus er wordt niets
+         bijgesneden. Komt er ooit een foto met een andere verhouding, pas
+         deze waarde dan mee aan. -->
+    <div class="split-img wide reveal" style="aspect-ratio:16/9">
       <picture><source srcset="images/werkboek-sfeer.webp" type="image/webp"><img
-        src="images/werkboek-sfeer.jpg" width="1400" height="933"
+        src="images/werkboek-sfeer.jpg" width="1600" height="900"
         alt="Het werkboek Unpack your story op een houten tafel" fetchpriority="high"></picture>
     </div>
     <div class="wrap-narrow" style="padding-inline:0;margin-top:clamp(24px,3vw,34px)">
