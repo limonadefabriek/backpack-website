@@ -2203,6 +2203,7 @@ WERKBOEK = f"""<main>
       <div><dt>Even uitzoomen</dt><dd>Je familiesysteem in kaart, zien wat er doorloopt van generatie op generatie</dd></div>
       <div><dt>Jouw Backpack</dt><dd>Wat draag jij mee en wat wil je ermee doen?</dd></div>
       <div><dt>Goed voor jezelf zorgen</dt><dd>Je kompas voor zelfzorg en leefstijl en één eerste stap</dd></div>
+      <div><dt>Afsluiting</dt><dd>Terugkijken op wat je ontdekte en, als je wilt, samen verder in een verdiepende sessie</dd></div>
     </dl>
   </div>
 </section>
@@ -2213,16 +2214,16 @@ WERKBOEK = f"""<main>
     <p class="eyebrow" style="text-align:center">Een kijkje binnenin</p>
     <div class="blog-grid reveal" style="margin-top:1.6rem">
       <div class="split-img reveal" style="aspect-ratio:1/1.41">
-        <picture><source srcset="images/werkboek-binnen-1.webp" type="image/webp"><img
-          src="images/werkboek-binnen-1.jpg" width="760" height="1075" alt="Pagina uit hoofdstuk Welkom" loading="lazy"></picture>
+        <picture><source srcset="images/werkboek-binnen-1_1.webp" type="image/webp"><img
+          src="images/werkboek-binnen-1_1.jpg" width="760" height="1075" alt="Pagina uit hoofdstuk Welkom" loading="lazy"></picture>
       </div>
       <div class="split-img reveal" style="aspect-ratio:1/1.41">
-        <picture><source srcset="images/werkboek-binnen-2.webp" type="image/webp"><img
-          src="images/werkboek-binnen-2.jpg" width="760" height="1075" alt="Pagina met vragen over je vader" loading="lazy"></picture>
+        <picture><source srcset="images/werkboek-binnen-2_1.webp" type="image/webp"><img
+          src="images/werkboek-binnen-2_1.jpg" width="760" height="1075" alt="Pagina met vragen over je vader" loading="lazy"></picture>
       </div>
       <div class="split-img reveal" style="aspect-ratio:1/1.41">
-        <picture><source srcset="images/werkboek-binnen-3.webp" type="image/webp"><img
-          src="images/werkboek-binnen-3.jpg" width="760" height="1075" alt="Pagina uit hoofdstuk Goed voor jezelf zorgen, met de ijsberg" loading="lazy"></picture>
+        <picture><source srcset="images/werkboek-binnen-3_1.webp" type="image/webp"><img
+          src="images/werkboek-binnen-3_1.jpg" width="760" height="1075" alt="Pagina uit hoofdstuk Goed voor jezelf zorgen, met de ijsberg" loading="lazy"></picture>
       </div>
     </div>
   </div>
