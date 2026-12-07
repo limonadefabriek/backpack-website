@@ -1606,7 +1606,7 @@ EXPLORE = f"""<main>
           <p class="card-name">Compleet</p>
           <h3>Ga aan de slag met het werkboek en de digitale tool</h3>
         </div>
-        <p>Het gedrukte werkboek van 92 pagina's, thuisbezorgd, plus toegang tot My Backpack. Je
+        <p>Het gedrukte werkboek van 100 pagina's, thuisbezorgd, plus toegang tot My Backpack. Je
           schrijft je familieverhaal op papier en ziet je familiesysteem online in beeld.</p>
         <p class="price" style="margin-top:1.1rem">{PRIJSBLOK_COMPLEET}</p>
         <div class="card-foot">
@@ -2165,7 +2165,7 @@ WERKBOEK = f"""<main>
     </div>
     <div class="wrap-narrow" style="padding-inline:0;margin-top:clamp(24px,3vw,34px)">
       <p class="eyebrow">Specificaties</p>
-      <p class="muted" style="margin:0;font-size:.97rem">92 pagina's, A4, stevige kaft, verkennende
+      <p class="muted" style="margin:0;font-size:.97rem">100 pagina's, A4, stevige kaft, verkennende
         en verdiepende vragen, met ruimte om in te schrijven en opdrachten om te reflecteren en
         waar te nemen.</p>
     </div>
@@ -2201,7 +2201,8 @@ WERKBOEK = f"""<main>
       <div><dt>De familie van je moeder</dt><dd>Ooms, tantes, opa's en oma's, omstandigheden en ervaringen, thema's en patronen</dd></div>
       <div><dt>Het gesprek</dt><dd>Hoe je er met familie over begint en welke vragen je kunt stellen</dd></div>
       <div><dt>Even uitzoomen</dt><dd>Je familiesysteem in kaart, zien wat er doorloopt van generatie op generatie</dd></div>
-      <div><dt>My Backpack</dt><dd>Wat draag jij mee en wat wil je ermee doen?</dd></div>
+      <div><dt>Jouw Backpack</dt><dd>Wat draag jij mee en wat wil je ermee doen?</dd></div>
+      <div><dt>Goed voor jezelf zorgen</dt><dd>Je kompas voor zelfzorg en leefstijl en één eerste stap</dd></div>
     </dl>
   </div>
 </section>
@@ -2221,7 +2222,7 @@ WERKBOEK = f"""<main>
       </div>
       <div class="split-img reveal" style="aspect-ratio:1/1.41">
         <picture><source srcset="images/werkboek-binnen-3.webp" type="image/webp"><img
-          src="images/werkboek-binnen-3.jpg" width="760" height="1075" alt="Pagina met de vraag wat er in de Backpack van je ouders zat" loading="lazy"></picture>
+          src="images/werkboek-binnen-3.jpg" width="760" height="1075" alt="Pagina uit hoofdstuk Goed voor jezelf zorgen, met de ijsberg" loading="lazy"></picture>
       </div>
     </div>
   </div>
@@ -2549,7 +2550,7 @@ WERKBOEK = f"""<main>
 page("werkboek.html",
      "Werkboek Unpack your story | Backpack",
      f"Werkboek Unpack your story en digitale tool My Backpack van Clementine Mol en Maaike "
-     f"Oosterveer. 92 pagina's, A4, stevige kaft. &euro;{PRIJS_FYSIEK} plus verzendkosten.",
+     f"Oosterveer. 100 pagina's, A4, stevige kaft. &euro;{PRIJS_FYSIEK} plus verzendkosten.",
      WERKBOEK)
 
 
@@ -2654,7 +2655,7 @@ HERROEPEN = f"""<main>
     <h1 style="font-size:clamp(2rem,4vw,3rem)">je bestelling intrekken</h1>
     <p class="lead" style="margin-top:1.2rem">Je hebt veertien dagen bedenktijd vanaf het moment dat
       je het werkboek ontvangt. Wil je je bestelling intrekken, vul dan dit formulier in. Je krijgt
-      binnen een werkdag een bevestiging en we maken het aankoopbedrag terug.</p>
+      binnen één werkdag een bevestiging en daarna het aankoopbedrag van ons terug.</p>
     <p class="muted" style="font-size:.93rem">Het gedrukte werkboek stuur je ongebruikt terug; de
       retourkosten zijn voor jou. Heb je de toegangscode van de digitale tool al gebruikt, dan
       vervalt de bedenktijd voor dat deel.</p>
