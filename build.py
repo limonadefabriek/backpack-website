@@ -724,27 +724,36 @@ LD_JSON = """
 
 # Aankondiging van de pre-order op de homepage. Staat los van HOME zodat
 # WERKBOEK_ACTIEF hem in één keer kan laten verdwijnen.
+# Prijsregel in het werkboekblok op de homepage (ontwerp 7 december): kort, op een regel.
+BANNER_PRIJS = (f'<strong style="font-size:1.25rem;font-weight:400;color:var(--forest)">&euro;{PRIJS_FYSIEK}</strong> '
+                f'&nbsp;daarna &euro;{PRIJS_NA_INTRO} &middot; plus verzending &middot; bestel uiterlijk {INTRO_TOT} voor de kerst'
+                if INTRO else
+                f'<strong style="font-size:1.25rem;font-weight:400;color:var(--forest)">&euro;{PRIJS_FYSIEK}</strong> '
+                f'&nbsp;plus verzending')
+
 WERKBOEK_BANNER = f"""
 <section class="section" style="padding-block:clamp(26px,3.2vw,40px)">
   <div class="wrap">
-    <div class="panel-split reveal" style="background:var(--sand);border-radius:var(--radius-lg);
-         padding:clamp(28px,3.6vw,42px) clamp(24px,4vw,48px)">
+    <!-- Ontwerp 7 december: foto van het werkboek links, tekst en knop rechts.
+         Gebruikt de bestaande indeling .split, die op mobiel onder elkaar valt. -->
+    <div class="split reveal" style="background:var(--sand);border-radius:var(--radius-lg);
+         padding:clamp(24px,3.6vw,42px);gap:clamp(24px,4vw,48px)">
+      <div class="split-img" style="aspect-ratio:4/3">
+        <picture><source srcset="images/werkboek-sfeer.webp" type="image/webp"><img
+          src="images/werkboek-sfeer.jpg" width="1600" height="900" loading="lazy"
+          alt="Het werkboek Unpack your story op een houten tafel" style="object-position:43% 50%"></picture>
+      </div>
       <div>
         <p class="eyebrow" style="color:var(--forest);opacity:.6">{LABEL_NIEUW}</p>
         <h3 style="font-size:clamp(1.3rem,2.2vw,1.7rem);margin-bottom:.5rem">Werkboek
           <em>Unpack your story</em> en digitale tool <em>My Backpack</em></h3>
-        <p class="muted" style="margin:0 0 .7rem;font-size:.97rem;max-width:58ch">Een werkboek
-          &eacute;n een digitale tool om je familiesysteem in kaart te brengen en te ontdekken wat je
-          meedraagt in je Backpack. Met het werkboek verken en verdiep je. Met de tool zie je je
-          familiesysteem in &eacute;&eacute;n oogopslag. Geschreven door Clementine en Maaike.</p>
-        <p class="muted" style="margin:0 0 .35rem;font-size:.95rem"><strong>{PRIJSREGEL}</strong></p>
-        <p class="muted" style="margin:0 0 .7rem;font-size:.95rem">{DEADLINE_ZIN}</p>
-        <p class="muted" style="margin:0;font-size:.92rem;max-width:58ch">Liever alleen digitaal?
-          Met My Backpack breng je je familiesysteem online in kaart, zonder het gedrukte werkboek.
-          Binnen &eacute;&eacute;n werkdag na je betaling ontvang je een mail met je persoonlijke
-          toegangscode en de factuur.</p>
+        <p class="muted" style="margin:0 0 .9rem;font-size:.97rem;max-width:58ch">Breng je
+          familiesysteem in kaart en ontdek wat je meedraagt in je Backpack. Het werkboek is om te
+          verkennen en te verdiepen; de tool laat je familiesysteem in &eacute;&eacute;n oogopslag zien.
+          Geschreven door Clementine en Maaike.</p>
+        <p class="muted" style="margin:0;font-size:.95rem">{BANNER_PRIJS}</p>
+        <a class="btn btn-primary" href="werkboek.html" style="margin-top:1.2rem">Bekijk het werkboek en de digitale tool <span class="arw">&rarr;</span></a>
       </div>
-      <a class="btn btn-primary" href="werkboek.html">Bekijk het werkboek en de digitale tool <span class="arw">&rarr;</span></a>
     </div>
   </div>
 </section>
