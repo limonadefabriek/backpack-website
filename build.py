@@ -50,7 +50,7 @@ WERKBOEK_ACTIEF = True
 # Je hoeft nergens anders iets aan te passen. Doe dit op donderdag
 # 10 december, niet eerder.
 # ===========================================================================
-INTRO = True
+INTRO = False
 
 INTRO_TOT = "9 december"            # laatste dag van de introductieprijs
 LEVER_UITERLIJK = "21 december"     # uiterste leverdatum bij bestellen in de introductieperiode
@@ -68,7 +68,13 @@ def _totaal(aantal):
     verzending = 5.95 if aantal == 1 else 7.95
     return f"{kaal * aantal + verzending:.2f}".replace(".", ",")
 
-PRIJS_TOTAAL = _totaal(1)           # de prijs die in de samenvatting staat
+PRIJS_TOTAAL = _totaal(1)
+
+# Na de introductieperiode: levertijd en verzendkosten, op elke pagina dezelfde woorden.
+LEVERTEKST = ("We versturen het werkboek binnen 1 werkdag na je betaling. Meestal heb je het "
+              "binnen 2 werkdagen in huis; in de drukke weken rond kerst kan het iets langer duren.")
+VERZENDUITLEG = ("plus verzendkosten (&euro;5,95 als brievenbuspakje, bij 2 of meer samen als "
+                 "pakket &euro;7,95)")           # de prijs die in de samenvatting staat
 
 # Betaallinks per aantal. Links 1 tot en met 4 voor het werkboek wisselen
 # op 10 december; die voor de digitale tool blijven hetzelfde.
@@ -82,10 +88,10 @@ BETAALLINKS_WERKBOEK_INTRO = [
 # NA 10 DECEMBER: hier de vier nieuwe betaalverzoeken invullen.
 # De bedragen worden dan 65,90 / 127,85 / 187,80 / 247,75.
 BETAALLINKS_WERKBOEK_NA = [
-    (1, _totaal(1), _R + "VUL_HIER_DE_NIEUWE_LINK_IN"),
-    (2, _totaal(2), _R + "VUL_HIER_DE_NIEUWE_LINK_IN"),
-    (3, _totaal(3), _R + "VUL_HIER_DE_NIEUWE_LINK_IN"),
-    (4, _totaal(4), _R + "VUL_HIER_DE_NIEUWE_LINK_IN"),
+    (1, _totaal(1), _R + "pde_di-YTEyYYkOo4tmuvA"),
+    (2, _totaal(2), _R + "AdYe9DFMQX6XU5hjjRuSfQ"),
+    (3, _totaal(3), _R + "SnLR64mYT9y1nnDiGW46Og"),
+    (4, _totaal(4), _R + "cxCPRlyATeudGmD2tgckRw"),
 ]
 BETAALLINKS_WERKBOEK = BETAALLINKS_WERKBOEK_INTRO if INTRO else BETAALLINKS_WERKBOEK_NA
 
@@ -104,10 +110,10 @@ LABEL_NIEUW = (f"Nieuw &middot; introductieprijs tot en met {INTRO_TOT}"
                if INTRO else "Nieuw")
 PRIJSREGEL = (f"Nu &euro;{PRIJS_FYSIEK} introductieprijs, na {INTRO_TOT} "
               f"&euro;{PRIJS_NA_INTRO} &middot; plus verzendkosten"
-              if INTRO else f"&euro;{PRIJS_FYSIEK} &middot; plus verzendkosten")
+              if INTRO else f"&euro;{PRIJS_FYSIEK} &middot; {VERZENDUITLEG}")
 DEADLINE_ZIN = (f"Bestel uiterlijk woensdag {INTRO_TOT}, dan heb je het op tijd "
                 f"voor kerst in huis." if INTRO else
-                "We hebben het werkboek op voorraad en versturen het direct.")
+                "We versturen het werkboek binnen 1 werkdag na je betaling.")
 LEVERING = (f"uiterlijk {LEVER_UITERLIJK} in huis" if INTRO
             else "binnen een paar werkdagen in huis")
 
@@ -124,7 +130,9 @@ INTRO_PRIJSREGEL = (f"Introductieprijs &middot; &euro;{PRIJS_FYSIEK} tot en met 
 
 KERSTKADER = (f'<span class="muted" style="font-size:.9rem;border:1px solid var(--line);'
               f'border-radius:999px;padding:.6em 1.1em">Op tijd voor kerst &middot; '
-              f'Bestel uiterlijk woensdag {INTRO_TOT}</span>' if INTRO else "")
+              f'Bestel uiterlijk woensdag {INTRO_TOT}</span>' if INTRO else
+              '<span class="muted" style="font-size:.9rem;border:1px solid var(--line);'
+              'border-radius:999px;padding:.6em 1.1em">Binnen 1 werkdag op de post</span>')
 
 LABEL_COMPLEET = "Compleet &middot; introductieprijs" if INTRO else "Compleet"
 
@@ -133,7 +141,7 @@ PRIJSBLOK_COMPLEET = (
     f'{INTRO_TOT}</span><br><span class="muted" style="font-weight:300;font-size:.9rem">Daarna '
     f'&euro;{PRIJS_NA_INTRO} &middot; plus verzendkosten</span>'
     if INTRO else
-    f'<strong>&euro;{PRIJS_FYSIEK}</strong> <span class="muted" style="font-weight:300">plus verzendkosten</span>')
+    f'<strong>&euro;{PRIJS_FYSIEK}</strong> <span class="muted" style="font-weight:300">{VERZENDUITLEG}</span>')
 
 INTRO_REGEL_SAMENVATTING = (
     f'<tr><td class="muted" style="font-size:.9rem" colspan="2">Introductieprijs, na {INTRO_TOT} '
@@ -141,7 +149,7 @@ INTRO_REGEL_SAMENVATTING = (
 
 SAMENVATTING_LEVERZIN = (
     f"Bestel je uiterlijk {INTRO_TOT}, dan heb je het uiterlijk {LEVER_UITERLIJK} in huis."
-    if INTRO else "We hebben het werkboek op voorraad en versturen het direct.")
+    if INTRO else "We versturen het werkboek binnen 1 werkdag na je betaling: als brievenbuspakje, bij 2 of meer samen als pakket.")
 
 # ---- de veelgestelde vragen op de werkboekpagina ----
 _LEVERANTWOORD = (
@@ -150,9 +158,8 @@ _LEVERANTWOORD = (
        Kies je alleen de digitale tool, dan krijg je binnen 1 werkdag na je betaling per mail je
        persoonlijke toegangscode en de factuur.</p>"""
     if INTRO else
-    """<p>We hebben het werkboek op voorraad en versturen het direct na je betaling. Kies je alleen
-       de digitale tool, dan krijg je binnen 1 werkdag na je betaling per mail je persoonlijke
-       toegangscode en de factuur.</p>""")
+    f"""<p>{LEVERTEKST} Kies je alleen de digitale tool, dan krijg je binnen 1 werkdag na je
+       betaling per mail je persoonlijke toegangscode en de factuur.</p>""")
 
 _PRIJSVRAAG = ([(
     "Waarom een introductieprijs?",
@@ -216,18 +223,16 @@ CADEAUBLOK = f"""
 <section class="section" style="padding-top:clamp(28px,3.6vw,48px)">
   <div class="wrap-narrow">
     <div class="panel" style="background:var(--sage-light)">
-      <p class="eyebrow" style="color:var(--forest);opacity:.6">Voor de feestdagen</p>
+      <p class="eyebrow" style="color:var(--forest);opacity:.6">Cadeau</p>
       <h2 style="font-size:clamp(1.4rem,2.4vw,1.9rem)">Een cadeau dat echt iets betekent</h2>
-      <p class="muted" style="margin-top:1rem;font-size:.97rem">Een mooi cadeau voor de feestdagen,
-        voor jezelf of voor iemand die je dierbaar is. Het geeft je de kans om jezelf en je familie
-        beter te leren kennen. Juist in deze tijd van het jaar, als de familie samenkomt, is er alle
-        ruimte voor de verhalen die ertoe doen.</p>
-      <p style="margin-top:1.2rem"><a class="tlink" href="#bestelformulier">Bestel uiterlijk
-        {INTRO_TOT}, op tijd voor kerst <span class="arw">&rarr;</span></a></p>
+      <p class="muted" style="margin-top:1rem;font-size:.97rem">Een mooi cadeau voor jezelf of voor
+        iemand die je dierbaar is. Het geeft je de kans om jezelf en je familie beter te leren kennen
+        en ruimte te maken voor de verhalen die ertoe doen.</p>
+      <p style="margin-top:1.2rem"><a class="tlink" href="#bestelformulier">{f"Bestel uiterlijk {INTRO_TOT}, op tijd voor kerst" if INTRO else "Bestel het werkboek"} <span class="arw">&rarr;</span></a></p>
     </div>
   </div>
 </section>
-""" if INTRO else ""
+"""
 
 
 CLEM = "https://backpack.clientomgeving.nl/afspraak-maken"
@@ -407,7 +412,7 @@ def footer(depth=0):
         <h4>praktisch</h4>
         <ul>
           <li><a href="{r}contact.html">Contact</a></li>
-          {'<li><a href="' + r + 'werkboek.html">Werkboek (pre-order)</a></li>' if WERKBOEK_ACTIEF else ''}
+          {'<li><a href="' + r + 'werkboek.html">Werkboek</a></li>' if WERKBOEK_ACTIEF else ''}
           <li><a {kennismaking_attrs(depth)}>Plan kennismaking</a></li>
           <li><a href="{r}tarieven.html">Tarieven</a></li>
           <li><a href="{r}algemene-voorwaarden.html">Algemene voorwaarden</a></li>
@@ -729,7 +734,7 @@ BANNER_PRIJS = (f'<strong style="font-size:1.25rem;font-weight:400;color:var(--f
                 f'&nbsp;daarna &euro;{PRIJS_NA_INTRO} &middot; plus verzending &middot; bestel uiterlijk {INTRO_TOT} voor de kerst'
                 if INTRO else
                 f'<strong style="font-size:1.25rem;font-weight:400;color:var(--forest)">&euro;{PRIJS_FYSIEK}</strong> '
-                f'&nbsp;plus verzending')
+                f'&nbsp;plus verzending (&euro;5,95, bij 2 of meer &euro;7,95)')
 
 WERKBOEK_BANNER = f"""
 <section class="section" style="padding-block:clamp(26px,3.2vw,40px)">
@@ -864,7 +869,7 @@ HOME = f"""<main id="top">
             </i>
             <span><b>Van Clementine &amp; Maaike</b>Online, op eigen tempo</span>
           </div>
-          <p class="price">Veel is gratis &middot; werkboek vanaf <strong>&euro;{PRIJS_FYSIEK}</strong></p>
+          <p class="price">Veel is gratis &middot; werkboek <strong>&euro;{PRIJS_FYSIEK}</strong></p>
           <div class="card-links">
             <a class="tlink" href="zelf-aan-de-slag.html">Lees meer <span class="arw">&rarr;</span></a>
             <a class="btn btn-primary btn-sm" href="check-up.html">Doe de check-up</a>
@@ -2582,7 +2587,8 @@ _KNOPPEN_DIGITAAL = "".join(
 _LEVERPUNT = (f"Het gedrukte werkboek gaat na {INTRO_TOT} naar de drukker en ligt uiterlijk "
               f"{LEVER_UITERLIJK} bij je op de mat, op tijd voor kerst."
               if INTRO else
-              "Het gedrukte werkboek hebben we op voorraad en versturen we direct na je betaling.")
+              "We versturen het gedrukte werkboek binnen 1 werkdag na je betaling. Meestal heb je het "
+              "binnen 2 werkdagen in huis; in de drukke weken rond kerst kan het iets langer duren.")
 
 WERKBOEK_BEDANKT = f"""<main>
 <section class="section">
